@@ -1,0 +1,49 @@
+{
+  "$schema": "https://webreel.dev/schema/v1.json",
+  "outDir": "./videos",
+  "viewport": { "width": 1280, "height": 720 },
+  "defaultDelay": 800,
+  "videos": {
+    "drawio-skill-demo": {
+      "url": "https://github.com/satish860/drawio-diagrams",
+      "output": "drawio-skill-demo.mp4",
+      "steps": [
+        { "action": "pause", "ms": 1500, "description": "Let the README load" },
+        
+        { "action": "scroll", "y": 300, "delay": 1200, "description": "Scroll to How it works" },
+        
+        { "action": "scroll", "y": 300, "delay": 1500, "description": "Scroll to first diagram - Document AI Pipeline" },
+        
+        { "action": "scroll", "y": 400, "delay": 2000, "description": "Pause on the pipeline diagram" },
+        
+        { "action": "scroll", "y": 400, "delay": 2000, "description": "Scroll to Enterprise Architecture diagram" },
+        
+        { "action": "scroll", "y": 400, "delay": 2000, "description": "Pause on enterprise architecture" },
+        
+        { "action": "scroll", "y": 300, "delay": 1500, "description": "Scroll to Cloud Components" },
+        
+        { "action": "scroll", "y": 400, "delay": 1500, "description": "Scroll to Usage section" },
+        
+        { "action": "scroll", "y": 300, "delay": 1500, "description": "Scroll to the coverage table" },
+        
+        { "action": "scroll", "y": 300, "delay": 1200, "description": "Scroll to end" },
+
+        { "action": "click", "text": "SKILL.md", "delay": 2000, "description": "Click on SKILL.md to see the skill code" },
+        
+        { "action": "scroll", "y": 400, "delay": 1200, "description": "Scroll through skill code" },
+        
+        { "action": "scroll", "y": 400, "delay": 1200, "description": "Azure components section" },
+        
+        { "action": "scroll", "y": 400, "delay": 1200, "description": "More Azure components" },
+
+        { "action": "scroll", "y": 400, "delay": 1200, "description": "AWS components" },
+
+        { "action": "scroll", "y": 400, "delay": 1200, "description": "Architecture patterns" },
+
+        { "action": "scroll", "y": 400, "delay": 1500, "description": "Best practices" },
+        
+        { "action": "pause", "ms": 2000, "description": "Final pause" }
+      ]
+    }
+  }
+}

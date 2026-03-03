@@ -19,17 +19,76 @@ Describe what you want → AI generates `.drawio` XML → CLI exports to PNG. No
 ### Cloud Components (AWS, Azure)
 ![Cloud Components](examples/cloud-components.png)
 
-## Usage
+## Prerequisites
 
-The `SKILL.md` file is a [Pi](https://github.com/badlogic/pi) AI coding agent skill. Drop it into `~/.pi/agent/skills/drawio-diagrams/SKILL.md` and ask Pi to generate any diagram.
+- [draw.io desktop](https://github.com/jgraph/drawio-desktop/releases) installed (free, all platforms)
 
-### Requires
-- [draw.io desktop](https://github.com/jgraph/drawio-desktop/releases) installed
+## Setup by Agent
 
-### Export command
+### Pi ([@mariozechner/pi-coding-agent](https://github.com/badlogic/pi))
+
+Copy the skill to your Pi skills directory:
+
 ```bash
-"C:\Program Files\draw.io\draw.io.exe" --export --format png --scale 2 --border 10 --output output.png input.drawio
+# Global (all projects)
+cp -r drawio-diagrams ~/.pi/agent/skills/
+
+# Or project-local
+cp -r drawio-diagrams .pi/skills/
 ```
+
+Pi auto-discovers skills from these directories. Just ask:
+> "Create an architecture diagram showing Azure App Service connecting to Functions, Blob Storage, and SQL Database"
+
+### Claude Code
+
+Add the `SKILL.md` as a custom instruction file:
+
+```bash
+# Copy to your project's .claude directory
+mkdir -p .claude/skills
+cp SKILL.md .claude/skills/drawio-diagrams.md
+```
+
+Or reference it directly in your prompt:
+> "Read the file SKILL.md for draw.io diagram instructions, then create an architecture diagram showing..."
+
+### OpenAI Codex CLI
+
+Add the skill as context:
+
+```bash
+# Add to your codex instructions directory
+mkdir -p .codex/skills
+cp SKILL.md .codex/skills/drawio-diagrams.md
+```
+
+Or pass as context in your prompt:
+> "Using the draw.io XML format documented in SKILL.md, generate a diagram showing..."
+
+### Any other coding agent
+
+The `SKILL.md` is a self-contained reference. Any agent that can:
+1. Read a markdown file
+2. Write an XML file
+3. Run a shell command
+
+...can use this skill. Point your agent at `SKILL.md` and ask it to generate a diagram.
+
+## Export command
+
+```bash
+# PNG at 2x resolution (presentations, LinkedIn, docs)
+draw.io --export --format png --scale 2 --border 10 --output diagram.png input.drawio
+
+# SVG (web, embedding)
+draw.io --export --format svg --border 10 --output diagram.svg input.drawio
+
+# PDF (formal documentation)
+draw.io --export --format pdf --crop --output diagram.pdf input.drawio
+```
+
+> **Note:** On Windows the path is `"C:\Program Files\draw.io\draw.io.exe"`. On macOS: `/Applications/draw.io.app/Contents/MacOS/draw.io`. On Linux: `drawio` (if installed via snap/apt).
 
 ## What's in the skill
 
