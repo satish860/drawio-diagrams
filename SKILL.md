@@ -9,7 +9,18 @@ Generate professional enterprise architecture diagrams programmatically using dr
 
 ## Prerequisites
 
-- draw.io desktop installed at `C:\Program Files\draw.io\draw.io.exe`
+- [draw.io desktop](https://github.com/jgraph/drawio-desktop/releases) installed (free, all platforms)
+
+### draw.io CLI path by OS
+
+| OS | Path |
+|----|------|
+| **Windows** | `"C:\Program Files\draw.io\draw.io.exe"` |
+| **macOS** | `/Applications/draw.io.app/Contents/MacOS/draw.io` |
+| **Linux (snap)** | `drawio` |
+| **Linux (AppImage)** | `./drawio-x86_64.AppImage` |
+
+**Auto-detect:** Before running export commands, check which path exists on the current system and use that.
 
 ## How It Works
 
@@ -19,18 +30,20 @@ Generate professional enterprise architecture diagrams programmatically using dr
 
 ## Export Commands
 
+Replace `DRAWIO` with the correct path for the current OS (see table above).
+
 ```bash
 # PNG at 2x resolution (best for presentations/docs)
-"C:\Program Files\draw.io\draw.io.exe" --export --format png --scale 2 --border 10 --output diagram.png input.drawio
+DRAWIO --export --format png --scale 2 --border 10 --output diagram.png input.drawio
 
 # SVG (best for web/embedding)
-"C:\Program Files\draw.io\draw.io.exe" --export --format svg --border 10 --output diagram.svg input.drawio
+DRAWIO --export --format svg --border 10 --output diagram.svg input.drawio
 
 # PDF (best for formal documentation)
-"C:\Program Files\draw.io\draw.io.exe" --export --format pdf --crop --output diagram.pdf input.drawio
+DRAWIO --export --format pdf --crop --output diagram.pdf input.drawio
 
 # Transparent background
-"C:\Program Files\draw.io\draw.io.exe" --export --format png --transparent --scale 2 --output diagram.png input.drawio
+DRAWIO --export --format png --transparent --scale 2 --output diagram.png input.drawio
 ```
 
 ### Export flags
